@@ -1,0 +1,21 @@
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/app",
+    "types": []
+  },
+  "include": [
+    "src/**/*.ts"
+  ],
+  "exclude": [
+    "src/**/*.spec.ts"
+  ]
+}
+//ed25519
+// ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBxDJySzH9yvoYbi+uL3PFyU7FnKqqPp0abkRs5v6HPv ryuk200312@gmail.com
+
+//git remote set-url origin git@github.com:RubenSotelo/front-proyecto-taller.git
+
+//git remote set-url origin git@github.com:TU_USUARIO/TU_REPOSITORIO.git

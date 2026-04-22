@@ -1,0 +1,57 @@
+<div class="main-wrapper">
+  <div class="container" [class.right-panel-active]="!isLoginMode" id="container">
+    
+    <div class="form-container sign-up-container">
+      <form [formGroup]="registerForm" (ngSubmit)="onRegisterSubmit()">
+        <img src="/assets/logo.png" alt="VisionHome Logo" class="form-logo">
+        <h1>Crear Cuenta</h1>
+        <span class="subtitle">Usa tu correo para registrarte</span>
+        <input type="text" formControlName="nombre" placeholder="Nombre(s)" />
+        <input type="text" formControlName="apellidos" placeholder="Apellidos" />
+        <input type="email" formControlName="correo" placeholder="Correo Electrónico" />
+        <input type="password" formControlName="contrasena" placeholder="Contraseña Segura" />
+        
+        <div *ngIf="errorMessage && !isLoginMode" class="error-msg">{{ errorMessage }}</div>
+        <div *ngIf="successMessage" class="success-msg">{{ successMessage }}</div>
+        
+        <button type="submit" [disabled]="registerForm.invalid || isLoading">
+          {{ isLoading ? 'Creando...' : 'Registrarse' }}
+        </button>
+      </form>
+    </div>
+
+    <div class="form-container sign-in-container">
+      <form [formGroup]="loginForm" (ngSubmit)="onLoginSubmit()">
+        <img src="/assets/logo.png" alt="VisionHome Logo" class="form-logo">
+        <h1>Iniciar Sesión</h1>
+        <span class="subtitle">Usa tu cuenta de VisionHome</span>
+        <input type="email" formControlName="correo" placeholder="Correo Electrónico" />
+        <input type="password" formControlName="contrasena" placeholder="Contraseña" />
+        
+        <a href="#">¿Olvidaste tu contraseña?</a>
+        
+        <div *ngIf="errorMessage && isLoginMode" class="error-msg">{{ errorMessage }}</div>
+        
+        <button type="submit" [disabled]="loginForm.invalid || isLoading">
+          {{ isLoading ? 'Verificando...' : 'Entrar' }}
+        </button>
+      </form>
+    </div>
+
+    <div class="overlay-container">
+      <div class="overlay" style="background-image: url('/assets/imagen1.jpeg');">
+        <div class="overlay-panel overlay-left">
+          <h1>¡Bienvenido de nuevo!</h1>
+          <p>Para mantenerte conectado, inicia sesión con tus datos personales.</p>
+          <button class="ghost" type="button" (click)="toggleMode()">Iniciar Sesión</button>
+        </div>
+        <div class="overlay-panel overlay-right">
+          <h1>¡Hola, Inversionista!</h1>
+          <p>Ingresa tus datos y comienza a explorar el futuro del Real Estate con IA.</p>
+          <button class="ghost" type="button" (click)="toggleMode()">Registrarse</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

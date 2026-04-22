@@ -1,0 +1,121 @@
+<div class="bg-gray-50 min-h-screen py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="mb-6">
+      <a routerLink="/" class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-800 transition-colors cursor-pointer">
+        <svg class="mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+        Volver al catálogo
+      </a>
+    </div>
+
+    <div *ngIf="isLoading" class="flex justify-center items-center h-64">
+      <svg class="animate-spin h-10 w-10 text-blue-600" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+      </svg>
+    </div>
+
+    <div *ngIf="errorMessage" class="bg-red-50 p-4 rounded-md border border-red-200 text-red-800 font-medium">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="!isLoading && propiedad" class="bg-white shadow-lg overflow-hidden sm:rounded-2xl border border-gray-100">
+      
+      <div class="w-full h-96 bg-gray-200 relative group">
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Propiedad" class="w-full h-full object-cover">
+        
+        <div class="absolute top-4 left-4 bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wider shadow-md">
+          {{ propiedad.tipoOperacion || 'Venta' }}
+        </div>
+        <div class="absolute top-4 right-4 bg-gray-900 bg-opacity-80 text-white px-4 py-1 rounded-full text-sm font-bold uppercase shadow-md backdrop-blur-sm">
+          {{ propiedad.tipoPropiedad || 'Casa' }}
+        </div>
+      </div>
+
+      <div class="px-6 py-8 border-b border-gray-100 flex flex-col md:flex-row md:justify-between md:items-start gap-4">
+        <div class="flex-1">
+          <h1 class="text-3xl font-extrabold text-gray-900">{{ propiedad.titulo }}</h1>
+          <p class="mt-2 text-base text-gray-500 flex items-center">
+            <svg class="mr-1.5 h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" /></svg>
+            {{ propiedad.ubicacion?.calle }}, {{ propiedad.ubicacion?.ciudad }}, {{ propiedad.ubicacion?.estado }}
+          </p>
+        </div>
+        <div class="text-left md:text-right bg-blue-50/50 p-4 rounded-xl border border-blue-100">
+          <p class="text-4xl font-extrabold text-blue-700">{{ propiedad.precio ? formatearPrecio(propiedad.precio.monto) : 'A consultar' }}</p>
+          <p class="text-sm text-gray-500 font-medium mt-1 uppercase tracking-wide">Precio en {{ propiedad.precio?.moneda || 'MXN' }}</p>
+        </div>
+      </div>
+
+      <div class="px-4 py-5 sm:p-0">
+        <dl class="lg:grid lg:grid-cols-12">
+          
+          <div class="py-6 sm:px-6 lg:col-span-7 lg:border-r lg:border-gray-100">
+            <h3 class="text-xl font-bold leading-6 text-gray-900 mb-6">Características principales</h3>
+            
+            <div class="grid grid-cols-3 gap-4 text-center">
+              <div class="bg-gray-50 p-5 rounded-xl border border-gray-200">
+                <span class="block text-3xl font-black text-gray-900">{{ propiedad.habitaciones }}</span>
+                <span class="block text-sm font-medium text-gray-500 mt-1">Habitaciones</span>
+              </div>
+              <div class="bg-gray-50 p-5 rounded-xl border border-gray-200">
+                <span class="block text-3xl font-black text-gray-900">{{ propiedad.numBanos }}</span>
+                <span class="block text-sm font-medium text-gray-500 mt-1">Baños</span>
+              </div>
+              <div class="bg-gray-50 p-5 rounded-xl border border-gray-200">
+                <span class="block text-3xl font-black text-gray-900">{{ propiedad.areaConstruidaM2 }}</span>
+                <span class="block text-sm font-medium text-gray-500 mt-1">Metros Cuadrados</span>
+              </div>
+            </div>
+            
+            <div class="mt-8">
+              <h4 class="text-lg font-bold text-gray-900 mb-3">Descripción completa</h4>
+              <p class="text-base text-gray-600 whitespace-pre-line leading-relaxed">{{ propiedad.descripcion }}</p>
+            </div>
+          </div>
+
+          <div class="py-6 sm:px-6 lg:col-span-5 bg-gradient-to-b from-blue-50/50 to-white">
+            
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-lg font-bold text-gray-900 flex items-center">
+                <svg class="h-6 w-6 mr-2 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                Perfil Visual por IA
+              </h3>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-600 text-white shadow-sm">
+                YOLOv8
+              </span>
+            </div>
+
+            <p class="text-sm text-gray-500 mb-6">Nuestra Inteligencia Artificial analizó las imágenes de esta propiedad y detectó los siguientes elementos de interés:</p>
+
+            <div *ngIf="getObjetosIA().length > 0; else noIA">
+              <ul class="space-y-4">
+                <li *ngFor="let obj of getObjetosIA()" class="bg-white border border-gray-200 shadow-sm rounded-xl p-4 flex justify-between items-center transition-all hover:border-blue-300 hover:shadow-md">
+                  <span class="text-sm font-bold text-gray-800 capitalize flex items-center">
+                    <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                    {{ obj.clase }}
+                  </span>
+                  
+                  <div class="flex items-center w-32">
+                    <div class="w-full bg-gray-100 rounded-full h-2 mr-2 overflow-hidden">
+                      <div class="bg-blue-600 h-2 rounded-full transition-all duration-1000 ease-out" [style.width]="(obj.confianza * 100) + '%'"></div>
+                    </div>
+                    <span class="text-xs text-gray-600 font-bold">{{ (obj.confianza * 100).toFixed(0) }}%</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            
+            <ng-template #noIA>
+              <div class="text-center p-8 bg-white border-2 border-gray-200 rounded-xl border-dashed">
+                <svg class="mx-auto h-12 w-12 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                <p class="mt-3 text-sm text-gray-500 font-medium">No hay análisis de IA disponible para esta propiedad.</p>
+              </div>
+            </ng-template>
+
+          </div>
+        </dl>
+      </div>
+    </div>
+
+  </div>
+</div>

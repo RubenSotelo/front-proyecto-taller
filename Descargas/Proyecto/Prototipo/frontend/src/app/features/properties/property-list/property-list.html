@@ -1,0 +1,88 @@
+<div class="bg-gray-50 min-h-screen py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="md:flex md:items-center md:justify-between mb-8 border-b border-gray-200 pb-5">
+      <div class="flex-1 min-w-0">
+        <h2 class="text-2xl font-bold leading-7 text-gray-900 sm:text-3xl sm:truncate">
+          Propiedades Destacadas
+        </h2>
+        <p class="mt-1 text-sm text-gray-500">
+          Explora el catálogo analizado por nuestra Inteligencia Artificial.
+        </p>
+      </div>
+      <div class="mt-4 flex md:mt-0 md:ml-4">
+        <button routerLink="/create" class="ml-3 inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+          Nueva Propiedad
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="isLoading" class="flex justify-center items-center h-64">
+      <svg class="animate-spin h-10 w-10 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+      </svg>
+    </div>
+
+    <div *ngIf="errorMessage" class="bg-red-50 p-4 rounded-md mb-6 border border-red-200 text-red-800 font-medium">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="!isLoading && propiedades.length > 0" class="grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
+      
+      <div *ngFor="let propiedad of propiedades" class="group relative bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden flex flex-col">
+        
+        <div class="w-full h-56 bg-gray-200 aspect-w-1 aspect-h-1 overflow-hidden relative">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+               alt="Imagen" class="w-full h-full object-center object-cover group-hover:scale-105 transition-transform duration-500">
+          
+          <div class="absolute top-3 left-3 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+            {{ propiedad.tipoOperacion || 'Venta' }}
+          </div>
+        </div>
+
+        <div class="p-5 flex-1 flex flex-col">
+          <p class="text-2xl font-extrabold text-gray-900 mb-2">
+            {{ propiedad.precio ? formatearPrecio(propiedad.precio.monto) : 'Precio a consultar' }}
+          </p>
+
+          <h3 class="text-lg font-bold text-gray-900 line-clamp-1 mb-1">
+            <a [routerLink]="['/properties', propiedad.id || propiedad.idPropiedad]">
+              <span aria-hidden="true" class="absolute inset-0"></span>
+              {{ propiedad.titulo }}
+            </a>
+          </h3>
+          
+          <p class="text-sm text-gray-500 flex items-center mb-4">
+            <svg class="flex-shrink-0 mr-1.5 h-4 w-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" /></svg>
+            {{ propiedad.ubicacion?.ciudad || 'Ubicación pendiente' }}
+          </p>
+
+          <div class="mt-auto"></div>
+
+          <div class="flex items-center justify-between text-sm text-gray-600 border-t border-gray-100 pt-4 mt-2">
+            <div class="flex items-center">
+              <svg class="h-5 w-5 mr-1 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              <span>{{ propiedad.habitaciones || 0 }} Hab</span>
+            </div>
+            <div class="flex items-center">
+              <svg class="h-5 w-5 mr-1 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span>{{ propiedad.numBanos || 0 }} Ba</span>
+            </div>
+            <div class="flex items-center">
+              <svg class="h-5 w-5 mr-1 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+              <span>{{ propiedad.areaConstruidaM2 || 0 }} m²</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!isLoading && totalPaginas > 1" class="mt-10 flex items-center justify-between border-t border-gray-200 pt-6">
+      <button (click)="paginaAnterior()" [disabled]="paginaActual === 1" class="px-4 py-2 border rounded-md shadow-sm bg-white hover:bg-gray-50 disabled:opacity-50">Anterior</button>
+      <span class="text-sm text-gray-700">Página {{ paginaActual }} de {{ totalPaginas }}</span>
+      <button (click)="paginaSiguiente()" [disabled]="paginaActual === totalPaginas" class="px-4 py-2 border rounded-md shadow-sm bg-white hover:bg-gray-50 disabled:opacity-50">Siguiente</button>
+    </div>
+
+  </div>
+</div>
